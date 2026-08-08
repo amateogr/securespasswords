@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build assets (diccionario + wordlist demo)
+        run: npm run build
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Smoke test E2E (dev-server real, cabeceras de caché, path traversal)
+        run: npm run e2e

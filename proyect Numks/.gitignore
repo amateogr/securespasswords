@@ -1,0 +1,4 @@
+node_modules/
+dictionary-dist/
+wordlist-dist/
+*.log

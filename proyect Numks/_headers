@@ -1,0 +1,39 @@
+# Cloudflare Pages declarative headers file.
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# This is the authoritative version of what the <meta> CSP tags in the
+# HTML files only approximate locally. A <meta> tag cannot set
+# frame-ancestors, X-Frame-Options, or HSTS — those only work as real
+# HTTP response headers, which is what this file produces once deployed.
+#
+# Rule order matters: Cloudflare Pages merges all matching rules for a
+# request, and later rules override earlier ones for the same header
+# name. The wildcard cache rules below are intentionally followed by the
+# more specific manifest.json overrides.
+#
+# Not yet deployed against a real Cloudflare Pages project — written and
+# reviewed, but unverified against the actual platform (see README).
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: clipboard-read=(self), clipboard-write=(self), geolocation=(), camera=(), microphone=()
+
+# Versioned assets: default to long-lived immutable caching...
+/dictionary/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/wordlist/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ...except the manifests, which must always be revalidated so clients
+# pick up a new dictionary/wordlist version promptly. These two rules
+# must stay AFTER the wildcard rules above to win the override.
+/dictionary/manifest.json
+  Cache-Control: no-cache
+
+/wordlist/manifest.json
+  Cache-Control: no-cache

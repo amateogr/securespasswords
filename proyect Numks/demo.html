@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Strength checker — Module 1</title>
+<!--
+  This meta tag is the local/offline fallback CSP. The authoritative
+  version is set as a real HTTP header at the CDN (see /_headers), which
+  also lets us add frame-ancestors 'none' — a <meta> CSP can't express
+  frame-ancestors; browsers ignore it if set here.
+-->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'none';
+  script-src 'self';
+  worker-src 'self';
+  style-src 'self' https://fonts.googleapis.com;
+  font-src https://fonts.gstatic.com;
+  connect-src 'self';
+  base-uri 'none';
+  form-action 'none';
+" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<main>
+<div class="term">
+  <div class="term-titlebar">
+    <span class="term-dots"><span></span><span></span><span></span></span>
+    user@password-tools:~$ ./strength-checker
+  </div>
+  <div class="term-body">
+  <p class="eyebrow"><a href="./index.html" class="home-link">password-tools</a> · MODULE 1 · STRENGTH CHECKER</p>
+  <h1>Password strength checker</h1>
+  <p id="engine-status" class="engine-status">loading security engine…</p>
+
+  <div class="field">
+    <label for="pw-input" class="visually-hidden">Password to evaluate</label>
+    <input
+      id="pw-input"
+      type="password"
+      placeholder="Type a password"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+    />
+    <button id="toggle-vis" class="toggle-vis" type="button" aria-label="Show or hide password">show</button>
+  </div>
+
+  <details class="personal">
+    <summary>Personal details (optional) — improves detection of predictable patterns</summary>
+    <div class="personal-grid">
+      <label for="pi-name" class="visually-hidden">First name</label>
+      <input id="pi-name" type="text" placeholder="First name" autocomplete="off" />
+      <label for="pi-surname" class="visually-hidden">Surname</label>
+      <input id="pi-surname" type="text" placeholder="Surname" autocomplete="off" />
+      <label for="pi-email" class="visually-hidden">Email</label>
+      <input id="pi-email" type="text" placeholder="Email" autocomplete="off" />
+      <label for="pi-company" class="visually-hidden">Company</label>
+      <input id="pi-company" type="text" placeholder="Company" autocomplete="off" />
+    </div>
+    <p class="personal-note">Same as the password: processed only in your browser, never sent to any server.</p>
+  </details>
+
+  <div class="readout" aria-live="polite" aria-atomic="true">
+    <span id="score" class="score">0</span>
+    <span id="band" class="band">—</span>
+  </div>
+  <div id="stats" class="stats">0 effective bits · 0 baseline bits · charset 0</div>
+
+  <div id="bitgrid" class="bitgrid" aria-hidden="true"></div>
+
+  <p class="breakdown-label">Character breakdown</p>
+  <div id="charrow" class="charrow" aria-live="polite"></div>
+  <div id="legend" class="legend"></div>
+
+  <div class="breach-row">
+    <button id="breach-btn" class="breach-btn" type="button" disabled>Check for breaches (HIBP)</button>
+    <span id="breach-result" class="breach-result"></span>
+  </div>
+  <p class="note" id="truncated-note"></p>
+  </div>
+</div>
+</main>
+
+<script type="module" src="./demo-app.js"></script>
+</body>
+</html>

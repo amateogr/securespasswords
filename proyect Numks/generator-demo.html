@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Password generator — Module 2</title>
+<!--
+  See the matching note in demo.html: this <meta> is the local fallback;
+  the real HTTP header (frame-ancestors included) is set at the CDN.
+-->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'none';
+  script-src 'self';
+  worker-src 'self';
+  style-src 'self' https://fonts.googleapis.com;
+  font-src https://fonts.gstatic.com;
+  connect-src 'self';
+  base-uri 'none';
+  form-action 'none';
+" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<main>
+<div class="term">
+  <div class="term-titlebar">
+    <span class="term-dots"><span></span><span></span><span></span></span>
+    user@password-tools:~$ ./generator
+  </div>
+  <div class="term-body">
+  <p class="eyebrow"><a href="./index.html" class="home-link">password-tools</a> · MODULE 2 · PASSWORD GENERATOR</p>
+  <h1>Password generator</h1>
+
+  <div class="tabs" role="tablist" aria-label="Generation mode">
+    <button class="tab active" id="tab-chars" type="button" role="tab" aria-selected="true" aria-controls="panel-chars">Characters</button>
+    <button class="tab" id="tab-phrase" type="button" role="tab" aria-selected="false" aria-controls="panel-phrase">Passphrase</button>
+  </div>
+
+  <div id="panel-chars" class="panel active" role="tabpanel" aria-labelledby="tab-chars">
+    <div class="row"><label for="c-length">Length</label><input id="c-length" type="number" min="4" max="128" value="20" /></div>
+    <div class="check-row"><input id="c-lower" type="checkbox" checked /><label for="c-lower">lower case (a–z)</label></div>
+    <div class="check-row"><input id="c-upper" type="checkbox" checked /><label for="c-upper">UPPER CASE (A–Z)</label></div>
+    <div class="check-row"><input id="c-digits" type="checkbox" checked /><label for="c-digits">digits (0–9)</label></div>
+    <div class="check-row"><input id="c-symbols" type="checkbox" checked /><label for="c-symbols">symbols (!@#…)</label></div>
+    <div class="check-row"><input id="c-ambiguous" type="checkbox" /><label for="c-ambiguous">exclude ambiguous (0/O, 1/l/I)</label></div>
+    <div class="check-row"><input id="c-guarantee" type="checkbox" /><label for="c-guarantee">guarantee at least 1 of each class</label></div>
+  </div>
+
+  <div id="panel-phrase" class="panel" role="tabpanel" aria-labelledby="tab-phrase">
+    <div class="row"><label for="p-words">Word count</label><input id="p-words" type="number" min="3" max="12" value="6" /></div>
+    <div class="row"><label for="p-sep">Separator</label><input id="p-sep" type="text" value="-" maxlength="3" /></div>
+    <div class="check-row"><input id="p-capitalize" type="checkbox" /><label for="p-capitalize">Capitalise Each Word</label></div>
+    <div class="check-row"><input id="p-number" type="checkbox" /><label for="p-number">append a trailing digit</label></div>
+    <p id="wordlist-note" class="note"></p>
+  </div>
+
+  <div id="output" class="output" role="status" aria-live="polite" aria-label="Generated password">—</div>
+
+  <div class="readout" aria-live="polite" aria-atomic="true">
+    <span id="score" class="score">0</span>
+    <span id="band" class="band">—</span>
+  </div>
+  <div id="stats" class="stats">0 bits</div>
+  <div id="bitgrid" class="bitgrid" aria-hidden="true"></div>
+  <p id="pattern-warning" class="pattern-warning"></p>
+
+  <div class="actions">
+    <button id="btn-generate" class="primary" type="button">Generate</button>
+    <button id="btn-copy" class="secondary" type="button">Copy</button>
+  </div>
+  <p id="copy-note" class="copy-note"></p>
+  </div>
+</div>
+</main>
+
+<script type="module" src="./generator-app.js"></script>
+</body>
+</html>

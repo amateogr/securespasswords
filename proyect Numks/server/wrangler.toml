@@ -1,0 +1,12 @@
+name = "password-tools-hibp-proxy"
+main = "hibp-proxy.worker.js"
+compatibility_date = "2026-08-01"
+
+# wrangler kv namespace create generates the real id — this is only a
+# placeholder.
+[[kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "REPLACE_WITH_REAL_ID"
+
+[vars]
+ALLOWED_ORIGIN = "https://yourdomain.com"
