@@ -5,6 +5,32 @@ ever leaves the browser except for an explicit, opt-in k-anonymity breach
 check that only ever transmits 5 hex characters — never the password, never
 the full hash.
 
+## Deploying your own copy (GitHub → Cloudflare)
+
+This is a static multi-page site plus one Cloudflare Worker — no
+bundler, no server framework. Condensed path; full detail with routing
+rationale and a post-deploy check is in `docs/DEPLOYMENT.md`.
+
+1. **Push this repository to GitHub** (or fork it) as-is — nothing here
+   needs modifying to be deployable.
+2. **Cloudflare Pages:** connect the GitHub repo. Build command
+   `npm run build`, build output directory `.` (repo root). Pages picks
+   up `/_headers` automatically for the CSP/HSTS/cache rules.
+3. **Cloudflare Worker (the HIBP proxy):** `wrangler kv namespace create
+   RATE_LIMIT_KV`, paste the printed id into `server/wrangler.toml`, then
+   `cd server && wrangler deploy`.
+4. **Route the Worker onto the same domain as the Pages site** — don't
+   call its `*.workers.dev` URL directly from the client, or the CSP's
+   `connect-src 'self'` stops being true. `docs/DEPLOYMENT.md` §"Routing
+   decision" explains why this specific point matters.
+5. **Verify:** `bash scripts/verify-deployment.sh https://your-domain.example`
+   checks headers, cache rules, and that the proxy actually reaches HIBP —
+   an end-to-end proof the routing in step 4 is wired up, not just that
+   the two pieces deployed individually.
+
+Nothing above has been run against a real Cloudflare account from this
+side — see "Known limitations".
+
 ## Modules
 
 | Module | Status | Entry point |
@@ -80,8 +106,20 @@ _headers                     Cloudflare Pages security + cache headers
 - `docs/DEPLOYMENT.md` — step-by-step runbook for deploying the Worker
   and the Pages site, plus a post-deploy verification script
 - `THIRD-PARTY-NOTICES.md` — required attribution for the two bundled
-  data corpora (EFF, CC BY; SecLists, MIT). This project's own code has
-  no licence file yet — deliberately left for the project owner to pick.
+  data corpora (EFF, CC BY; SecLists, MIT)
+
+## Licence
+
+PolyForm Noncommercial License 1.0.0 — see `LICENSE`. Plain-language
+summary (the licence text itself is authoritative, this isn't): free
+for any noncommercial use, personal or organisational; commercial use
+isn't licensed under these terms. Fill in the `Required Notice:` line
+at the top of `LICENSE` with your name/organisation before publishing —
+it's currently a placeholder.
+
+The two third-party corpora (EFF's wordlist, SecLists' password list)
+keep their own licences regardless of this project's — see
+`THIRD-PARTY-NOTICES.md`.
 
 ## Running locally
 
@@ -118,3 +156,15 @@ they must be served over HTTP — opening them via `file://` will fail.
   commands for both the Worker and the Pages site, and
   `scripts/verify-deployment.sh` is ready to validate one once it
   exists — none of it has been run against the real platform yet.
+- **Never rendered in an actual browser.** Every check made of this repo
+  is static (syntax, ID cross-references between HTML and JS) or
+  server-side (HTTP behaviour via curl, worker logic via Node). Layout
+  at real viewport widths, the terminal-chrome styling, and the
+  bit-grid's actual on-screen legibility have not been visually
+  confirmed by anyone or anything.
+- **Minimum browser versions aren't pinned down.** The CSS uses
+  `color-mix()` (Chrome 111+, Firefox 113+, Safari 16.4+, all
+  early/mid-2023) for the character-highlight background in
+  `demo-app.js`, with no fallback for older browsers. `Worker(url,
+  {type: 'module'})` and `navigator.permissions.query()` also have real
+  but unverified-here support boundaries.

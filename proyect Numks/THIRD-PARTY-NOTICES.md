@@ -1,8 +1,11 @@
 # Third-party notices
 
-This project's own code has no licence file yet — that's a deliberate
-omission, not an oversight: choosing MIT/Apache/proprietary/etc. is a
-call for the project owner to make, not one to pick on your behalf.
+This project's own code is under the PolyForm Noncommercial License
+1.0.0 — see `LICENSE`. Both third-party corpora below are compatible
+with wrapping them in a more restrictive licence: CC BY 3.0 isn't
+share-alike, and MIT explicitly permits sublicensing under different
+terms, so long as attribution is preserved. That's what the rest of
+this file exists to do.
 
 The two data files bundled under `scripts/sources/` and built into
 `dictionary-dist/` / `wordlist-dist/` are third-party and carry their

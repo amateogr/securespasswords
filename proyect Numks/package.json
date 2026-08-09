@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Password strength calculator + secure password generator. No third-party runtime dependencies.",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "scripts": {
     "test": "node scripts/test-all.mjs",
     "build:dictionary": "node scripts/build-dictionary.mjs scripts/sources/seclists_top1000_unique.txt dictionary-dist",
